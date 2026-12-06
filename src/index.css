@@ -60,10 +60,19 @@
 /* Cinematic hero entrance animations */
 @keyframes heroBgZoom {
   from {
-    transform: scale(1.06);
+    transform: scale(1);
   }
   to {
-    transform: scale(1);
+    transform: scale(1.07);
+  }
+}
+
+@keyframes heroGlowBloom {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
   }
 }
 
@@ -90,24 +99,45 @@
 }
 
 .animate-hero-bg {
-  animation: heroBgZoom 1.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: heroBgZoom 5.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
   will-change: transform;
 }
 
+.animate-hero-glow {
+  animation: heroGlowBloom 1.6s cubic-bezier(0.22, 1, 0.36, 1) 150ms both;
+}
+
 .animate-hero-brand {
-  animation: heroFadeUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) 100ms both;
+  animation: heroFadeUp 0.85s cubic-bezier(0.22, 1, 0.36, 1) 140ms both;
 }
 
 .animate-hero-line-1 {
-  animation: heroLineReveal 0.85s cubic-bezier(0.22, 1, 0.36, 1) 220ms both;
+  animation: heroLineReveal 0.9s cubic-bezier(0.22, 1, 0.36, 1) 260ms both;
 }
 
 .animate-hero-line-2 {
-  animation: heroLineReveal 0.85s cubic-bezier(0.22, 1, 0.36, 1) 360ms both;
+  animation: heroLineReveal 0.9s cubic-bezier(0.22, 1, 0.36, 1) 420ms both;
 }
 
 .animate-hero-desc {
-  animation: heroFadeUp 0.85s cubic-bezier(0.22, 1, 0.36, 1) 520ms both;
+  animation: heroFadeUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) 600ms both;
+}
+
+/* Subtle 3D perspective card hover on pointer devices */
+.card-3d-hover {
+  transition:
+    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.3s ease,
+    box-shadow 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .card-3d-hover:hover {
+    transform: perspective(1000px) translateY(-4px) rotateX(1.2deg);
+    box-shadow:
+      0 20px 40px -16px rgba(0, 0, 0, 0.75),
+      0 0 28px -10px rgba(242, 29, 45, 0.18);
+  }
 }
 
 /* Scroll-triggered reveal animations */
@@ -141,12 +171,17 @@
 
 @media (prefers-reduced-motion: reduce) {
   .animate-hero-bg,
+  .animate-hero-glow,
   .animate-hero-brand,
   .animate-hero-line-1,
   .animate-hero-line-2,
   .animate-hero-desc {
     animation: none !important;
     opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .card-3d-hover:hover {
     transform: none !important;
   }
 

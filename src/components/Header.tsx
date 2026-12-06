@@ -53,9 +53,9 @@ export function Header() {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-[1100] transition-colors duration-200 ${
+      className={`fixed inset-x-0 top-0 z-[1100] transition-all duration-300 ${
         isScrolled
-          ? 'bg-[#080808]/92 backdrop-blur-md border-b border-white/10'
+          ? 'border-b border-white/10 bg-[#080808]/92 shadow-[0_10px_30px_rgba(0,0,0,0.45)] backdrop-blur-md'
           : 'bg-gradient-to-b from-[#080808]/85 via-[#080808]/45 to-transparent'
       }`}
     >
@@ -107,22 +107,34 @@ export function Header() {
             <Phone className="h-4 w-4" aria-hidden="true" />
           </a>
           <a
-            href={DEFAULT_BOOK_NOW_WHATSAPP_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex min-h-[42px] shrink-0 whitespace-nowrap items-center justify-center rounded-full bg-[#F21D2D] px-5 py-2 text-sm font-semibold text-white transition-colors duration-200 hover:bg-[#d61625]"
+            href="#booking"
+            className="inline-flex min-h-[42px] shrink-0 whitespace-nowrap items-center justify-center rounded-full bg-[#F21D2D] px-5 py-2 text-sm font-semibold text-white shadow-[0_6px_20px_rgba(242,29,45,0.3)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#d61625] hover:shadow-[0_8px_24px_rgba(242,29,45,0.42)]"
           >
             Book Now
           </a>
         </div>
 
-        {/* Mobile Right Controls (pushed right with ml-auto) */}
-        <div className="ml-auto flex items-center gap-2.5 md:hidden">
+        {/* Mobile Right Controls: WhatsApp, Call, Book Now, Hamburger */}
+        <div className="ml-auto flex items-center gap-1.5 sm:gap-2.5 md:hidden">
           <a
             href={DEFAULT_BOOK_NOW_WHATSAPP_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-[40px] items-center justify-center rounded-full bg-[#F21D2D] px-4 py-2 text-xs font-semibold text-white transition-colors duration-200 hover:bg-[#d61625]"
+            aria-label="Chat on WhatsApp 9159150915"
+            className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/15 bg-[#171717]/80 text-white/90 transition-colors duration-200 hover:border-[#F21D2D] hover:text-white"
+          >
+            <MessageCircle className="h-4 w-4" aria-hidden="true" />
+          </a>
+          <a
+            href={`tel:${SITE_CONFIG.primaryPhoneTel}`}
+            aria-label={`Call ${SITE_CONFIG.primaryPhoneDisplay}`}
+            className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/15 bg-[#171717]/80 text-white/90 transition-colors duration-200 hover:border-[#F21D2D] hover:text-white"
+          >
+            <Phone className="h-4 w-4" aria-hidden="true" />
+          </a>
+          <a
+            href="#booking"
+            className="inline-flex min-h-[40px] shrink-0 items-center justify-center rounded-full bg-[#F21D2D] px-3.5 py-2 text-xs font-semibold whitespace-nowrap text-white shadow-[0_4px_14px_rgba(242,29,45,0.3)] transition-colors duration-200 hover:bg-[#d61625] sm:px-4"
           >
             Book Now
           </a>
@@ -132,7 +144,7 @@ export function Header() {
             aria-expanded={mobileOpen}
             aria-controls="mobile-navigation"
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-[#171717]/90 text-white transition-colors duration-200 hover:border-[#F21D2D]"
+            className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/15 bg-[#171717]/90 text-white transition-colors duration-200 hover:border-[#F21D2D]"
           >
             {mobileOpen ? (
               <X className="h-5 w-5" aria-hidden="true" />

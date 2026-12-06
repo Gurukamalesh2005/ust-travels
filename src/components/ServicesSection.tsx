@@ -38,7 +38,7 @@ export function ServicesSection({ onSelectService }: ServicesSectionProps) {
             return (
               <Reveal key={service.id} delay={index * 70} className="flex">
                 <article
-                  className="group flex w-full flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#171717] transition-colors duration-200 hover:border-white/25"
+                  className="card-3d-hover group flex w-full flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#171717] hover:border-white/25"
                 >
                   <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#202020]">
                     <img

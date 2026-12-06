@@ -51,7 +51,7 @@ export function WhyChooseSection() {
           {BENEFITS.map((item, index) => (
             <Reveal key={item.id} delay={index * 60} className="flex">
               <div
-                className="w-full rounded-2xl border border-white/10 bg-[#171717] p-5 transition-colors duration-200 hover:border-white/25 sm:p-6"
+                className="card-3d-hover w-full rounded-2xl border border-white/10 bg-[#171717] p-5 hover:border-white/25 sm:p-6"
               >
                 <div className="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-xl border border-white/10 bg-[#202020]">
                   <BenefitIcon icon={item.icon} />
