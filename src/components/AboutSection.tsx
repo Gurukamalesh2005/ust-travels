@@ -1,15 +1,16 @@
 import { ArrowRight, MapPin } from 'lucide-react';
 import { SITE_CONFIG } from '../data/siteConfig';
+import { Reveal } from './Reveal';
 
 export function AboutSection() {
   return (
     <section
       id="about"
-      className="border-t border-white/5 bg-[#080808] pt-12 pb-16 sm:pt-14 sm:pb-20 lg:pt-10 lg:pb-24"
+      className="border-t border-white/5 bg-[#080808] py-16 sm:py-20 lg:py-24"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
-        {/* Top Row — Mirrors the reference section header peeking below the hero */}
-        <div className="flex flex-wrap items-center justify-between gap-4 pb-8 sm:pb-12">
+        {/* Top Row */}
+        <Reveal className="flex flex-wrap items-center justify-between gap-4 pb-8 sm:pb-12">
           <div>
             <p className="mb-2 text-xs font-semibold tracking-[0.16em] text-[#F21D2D] uppercase">
               About UST Travels
@@ -26,11 +27,11 @@ export function AboutSection() {
             <span>Explore Services</span>
             <ArrowRight className="h-4 w-4 text-[#F21D2D]" aria-hidden="true" />
           </a>
-        </div>
+        </Reveal>
 
         {/* Content & Editorial Visual Grid */}
         <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
-          <div className="lg:col-span-6">
+          <Reveal className="lg:col-span-6">
             <p className="text-base leading-relaxed text-[#D4D4D4] sm:text-lg">
               UST Travels is a tours and travels service based in Chennai, committed to making
               journeys comfortable and convenient. Whether you are planning a city trip, group
@@ -80,10 +81,10 @@ export function AboutSection() {
                 Contact Details
               </a>
             </div>
-          </div>
+          </Reveal>
 
-          <div className="lg:col-span-6">
-            <div className="overflow-hidden rounded-2xl border border-white/10 bg-[#171717]">
+          <Reveal variant="image" delay={120} className="lg:col-span-6">
+            <div className="overflow-hidden rounded-2xl border border-white/10 bg-[#171717] shadow-2xl">
               <img
                 src="/images/about-journey.jpg"
                 alt="Scenic South Indian coastal highway at dusk overlooking misty hills and calm sea"
@@ -91,7 +92,7 @@ export function AboutSection() {
                 className="aspect-[4/3] w-full object-cover"
               />
             </div>
-          </div>
+          </Reveal>
         </div>
       </div>
     </section>

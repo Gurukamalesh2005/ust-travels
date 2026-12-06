@@ -7,6 +7,7 @@ import {
   Users,
 } from 'lucide-react';
 import { BENEFITS, type BenefitItem } from '../data/benefits';
+import { Reveal } from './Reveal';
 
 function BenefitIcon({ icon }: { icon: BenefitItem['icon'] }) {
   const props = { className: 'h-5 w-5 text-[#F21D2D]', 'aria-hidden': true as const };
@@ -33,7 +34,7 @@ export function WhyChooseSection() {
       className="border-t border-white/5 bg-[#080808] py-16 sm:py-20 lg:py-24"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
-        <div className="mb-10 max-w-2xl sm:mb-12">
+        <Reveal className="mb-10 max-w-2xl sm:mb-12">
           <p className="mb-2 text-xs font-semibold tracking-[0.16em] text-[#F21D2D] uppercase">
             Why UST Travels
           </p>
@@ -44,24 +45,25 @@ export function WhyChooseSection() {
             Focused on dependable coordination, passenger comfort, and responsive enquiry support
             for every journey.
           </p>
-        </div>
+        </Reveal>
 
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
-          {BENEFITS.map((item) => (
-            <div
-              key={item.id}
-              className="rounded-2xl border border-white/10 bg-[#171717] p-5 transition-colors duration-200 hover:border-white/25 sm:p-6"
-            >
-              <div className="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-xl border border-white/10 bg-[#202020]">
-                <BenefitIcon icon={item.icon} />
+          {BENEFITS.map((item, index) => (
+            <Reveal key={item.id} delay={index * 60} className="flex">
+              <div
+                className="w-full rounded-2xl border border-white/10 bg-[#171717] p-5 transition-colors duration-200 hover:border-white/25 sm:p-6"
+              >
+                <div className="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-xl border border-white/10 bg-[#202020]">
+                  <BenefitIcon icon={item.icon} />
+                </div>
+                <h3 className="font-display text-lg font-semibold text-white">
+                  {item.title}
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-[#A5A5A5]">
+                  {item.description}
+                </p>
               </div>
-              <h3 className="font-display text-lg font-semibold text-white">
-                {item.title}
-              </h3>
-              <p className="mt-2 text-sm leading-relaxed text-[#A5A5A5]">
-                {item.description}
-              </p>
-            </div>
+            </Reveal>
           ))}
         </div>
       </div>

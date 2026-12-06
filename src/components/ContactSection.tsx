@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import L from 'leaflet';
 import { Clock, ExternalLink, Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
 import { buildWhatsAppUrl, SITE_CONFIG } from '../data/siteConfig';
+import { Reveal } from './Reveal';
 
 const MAPPEDU_CHENNAI_COORDS: [number, number] = [12.9055, 80.1455];
 
@@ -74,14 +75,14 @@ export function ContactSection() {
       className="border-t border-white/5 bg-[#080808] py-16 sm:py-20 lg:py-24"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
-        <div className="mb-10 sm:mb-12">
+        <Reveal className="mb-10 sm:mb-12">
           <p className="mb-2 text-xs font-semibold tracking-[0.16em] text-[#F21D2D] uppercase">
             Get In Touch
           </p>
           <h2 className="font-display text-[clamp(1.65rem,5.5vw,2.25rem)] font-bold tracking-[-0.02em] text-white sm:text-4xl">
             CONTACT UST TRAVELS
           </h2>
-        </div>
+        </Reveal>
 
         <div className="grid grid-cols-1 gap-6 sm:gap-8 lg:grid-cols-12">
           {/* Company Details Card */}

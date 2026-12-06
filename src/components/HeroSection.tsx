@@ -4,88 +4,57 @@ export function HeroSection() {
   return (
     <section
       id="home"
-      className="relative w-full overflow-hidden bg-[#080808]"
+      className="relative flex min-h-[92svh] w-full items-end overflow-hidden bg-[#080808] pt-24 pb-12 sm:min-h-[90svh] sm:pb-16 lg:min-h-[92vh] lg:max-h-[920px] lg:items-center lg:pt-20 lg:pb-16"
     >
-      {/* Mobile & Tablet Portrait Layout (< lg): Full-width uncropped car visual + clean stacked introduction */}
-      <div className="pt-16 sm:pt-20 lg:hidden">
-        <div className="relative w-full">
-          <img
-            src="/images/hero-car.jpg"
-            alt="UST Travels luxury white sedan set against a crimson evening skyline"
-            fetchPriority="high"
-            decoding="sync"
-            className="block h-auto w-full object-contain"
-          />
-          {/* Subtle top & bottom edge gradients blending seamlessly into #080808 without obscuring the car */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 top-0 h-10 bg-gradient-to-b from-[#080808]/75 to-transparent"
-          />
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-[#080808] to-transparent"
-          />
-        </div>
+      {/* Continuous full-bleed cinematic car background */}
+      <img
+        src="/images/hero-car.jpg"
+        alt="UST Travels luxury white sedan set against a crimson evening skyline"
+        fetchPriority="high"
+        decoding="sync"
+        className="animate-hero-bg pointer-events-none absolute inset-0 h-full w-full object-cover object-[64%_42%] sm:object-[66%_center] md:object-[72%_center] lg:object-[78%_center] xl:object-[70%_center]"
+      />
 
-        <div className="mx-auto max-w-3xl px-4 pt-4 pb-12 sm:px-6 sm:pt-6 sm:pb-14">
-          <div className="mb-3 inline-flex items-center gap-2.5">
-            <span aria-hidden="true" className="h-0.5 w-6 rounded-full bg-[#F21D2D]" />
-            <span className="text-xs font-bold tracking-[0.22em] text-white uppercase sm:text-sm">
+      {/* Top header readability scrim */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-[#080808]/75 via-[#080808]/25 to-transparent"
+      />
+
+      {/* Mobile & tablet bottom-up gradient for crisp text contrast while keeping the car bright above */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#080808] via-[#080808]/70 via-36% to-transparent lg:via-[#080808]/20 lg:via-20%"
+      />
+
+      {/* Desktop left-to-right directional overlay behind the introduction */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 hidden bg-gradient-to-r from-[#080808]/92 via-[#080808]/45 via-44% to-transparent lg:block"
+      />
+
+      {/* Overlaid UST TRAVELS branding & introduction */}
+      <div className="relative z-10 mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-10">
+        <div className="max-w-lg lg:max-w-md xl:max-w-xl">
+          <div className="animate-hero-brand mb-3.5 inline-flex items-center gap-3 sm:mb-4">
+            <span aria-hidden="true" className="h-0.5 w-7 rounded-full bg-[#F21D2D] sm:w-8" />
+            <span className="text-xs font-bold tracking-[0.26em] text-white/95 uppercase sm:text-sm">
               {SITE_CONFIG.companyName}
             </span>
           </div>
 
-          <h1 className="font-display text-3xl leading-[1.08] font-bold tracking-[-0.03em] text-white sm:text-5xl">
-            UNLEASH YOUR
-            <br />
-            JOURNEY.
+          <h1 className="font-display text-[2.35rem] leading-[1.04] font-bold tracking-[-0.03em] text-white sm:text-5xl lg:text-[3.5rem] xl:text-[4.25rem]">
+            <span className="block overflow-hidden">
+              <span className="animate-hero-line-1 block">UNLEASH YOUR</span>
+            </span>
+            <span className="block overflow-hidden">
+              <span className="animate-hero-line-2 block">JOURNEY.</span>
+            </span>
           </h1>
 
-          <p className="mt-3 max-w-xl text-sm leading-relaxed text-[#D4D4D4] sm:mt-4 sm:text-base">
+          <p className="animate-hero-desc mt-4 max-w-md text-sm leading-relaxed text-[#E0E0E0] sm:mt-5 sm:text-base lg:max-w-lg lg:text-lg">
             {SITE_CONFIG.heroDescription}
           </p>
-        </div>
-      </div>
-
-      {/* Desktop & Laptop Layout (>= lg): Full-width cinematic car background with overlaid introduction */}
-      <div className="relative hidden min-h-[620px] h-[86vh] max-h-[860px] w-full items-center lg:flex">
-        <img
-          src="/images/hero-car.jpg"
-          alt="UST Travels luxury white sedan set against a crimson evening skyline"
-          fetchPriority="high"
-          decoding="sync"
-          className="pointer-events-none absolute inset-0 h-full w-full object-cover object-[82%_center] xl:object-[72%_center]"
-        />
-
-        {/* Directional dark overlays for crisp text contrast while keeping the car prominent */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#080808]/95 via-[#080808]/55 via-42% to-transparent"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#080808]/75 via-transparent via-22% to-[#080808]"
-        />
-
-        <div className="relative z-10 mx-auto w-full max-w-7xl px-10 pt-16">
-          <div className="max-w-md xl:max-w-xl">
-            <div className="mb-4 inline-flex items-center gap-3">
-              <span aria-hidden="true" className="h-0.5 w-8 rounded-full bg-[#F21D2D]" />
-              <span className="text-sm font-bold tracking-[0.24em] text-white uppercase">
-                {SITE_CONFIG.companyName}
-              </span>
-            </div>
-
-            <h1 className="font-display text-5xl leading-[1.05] font-bold tracking-[-0.03em] text-white xl:text-[4rem]">
-              UNLEASH YOUR
-              <br />
-              JOURNEY.
-            </h1>
-
-            <p className="mt-5 max-w-lg text-base leading-relaxed text-[#D4D4D4] xl:text-lg">
-              {SITE_CONFIG.heroDescription}
-            </p>
-          </div>
         </div>
       </div>
     </section>

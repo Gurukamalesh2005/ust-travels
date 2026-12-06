@@ -57,6 +57,107 @@
   white-space: nowrap !important;
 }
 
+/* Cinematic hero entrance animations */
+@keyframes heroBgZoom {
+  from {
+    transform: scale(1.06);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+@keyframes heroFadeUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes heroLineReveal {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 105%, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-hero-bg {
+  animation: heroBgZoom 1.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: transform;
+}
+
+.animate-hero-brand {
+  animation: heroFadeUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) 100ms both;
+}
+
+.animate-hero-line-1 {
+  animation: heroLineReveal 0.85s cubic-bezier(0.22, 1, 0.36, 1) 220ms both;
+}
+
+.animate-hero-line-2 {
+  animation: heroLineReveal 0.85s cubic-bezier(0.22, 1, 0.36, 1) 360ms both;
+}
+
+.animate-hero-desc {
+  animation: heroFadeUp 0.85s cubic-bezier(0.22, 1, 0.36, 1) 520ms both;
+}
+
+/* Scroll-triggered reveal animations */
+.reveal-up {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0);
+  transition:
+    opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-up.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.reveal-image {
+  opacity: 0;
+  transform: scale(1.035);
+  transition:
+    opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-image.is-visible {
+  opacity: 1;
+  transform: scale(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-hero-bg,
+  .animate-hero-brand,
+  .animate-hero-line-1,
+  .animate-hero-line-2,
+  .animate-hero-desc {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .reveal-up,
+  .reveal-image {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
 /* Subtle interactive input validation after interaction (modern-web-guidance) */
 .ust-field-control:is(:user-invalid, .user-invalid-fallback) {
   border-color: #f21d2d !important;

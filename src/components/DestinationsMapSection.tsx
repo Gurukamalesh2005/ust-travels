@@ -3,6 +3,7 @@ import L from 'leaflet';
 import { ArrowRight, Compass, MapPin, MessageCircle } from 'lucide-react';
 import { DESTINATIONS, type DestinationPoint } from '../data/destinations';
 import { buildWhatsAppUrl } from '../data/siteConfig';
+import { Reveal } from './Reveal';
 
 interface DestinationsMapSectionProps {
   onSelectDestination: (destinationName: string) => void;
@@ -179,7 +180,7 @@ export function DestinationsMapSection({
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
         {/* Header */}
-        <div className="mb-8 flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
+        <Reveal className="mb-8 flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
           <div>
             <p className="mb-2 text-xs font-semibold tracking-[0.16em] text-[#F21D2D] uppercase">
               South India Travel Map
@@ -192,7 +193,7 @@ export function DestinationsMapSection({
             Select a destination marker on the interactive map to view details and send an
             enquiry for your custom trip across South India.
           </p>
-        </div>
+        </Reveal>
 
         {/* Accessible Destination Selector Strip (Desktop & Mobile) */}
         <div

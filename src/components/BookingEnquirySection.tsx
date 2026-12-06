@@ -9,6 +9,7 @@ import {
 } from 'lucide-react';
 import { buildWhatsAppUrl, SITE_CONFIG } from '../data/siteConfig';
 import type { BookingPrefill } from '../types/booking';
+import { Reveal } from './Reveal';
 
 interface BookingEnquirySectionProps {
   prefill: BookingPrefill | null;
@@ -250,7 +251,7 @@ export function BookingEnquirySection({ prefill }: BookingEnquirySectionProps) {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-12">
           {/* Left Context Column */}
-          <div className="min-w-0 lg:col-span-5">
+          <Reveal className="min-w-0 lg:col-span-5">
             <p className="mb-2 text-xs font-semibold tracking-[0.16em] text-[#F21D2D] uppercase">
               Trip Enquiry
             </p>
@@ -282,10 +283,10 @@ export function BookingEnquirySection({ prefill }: BookingEnquirySectionProps) {
                 <span>WhatsApp Enquiry ({SITE_CONFIG.primaryPhoneDisplay})</span>
               </a>
             </div>
-          </div>
+          </Reveal>
 
           {/* Right Form Column */}
-          <div className="min-w-0 lg:col-span-7">
+          <Reveal delay={100} className="min-w-0 lg:col-span-7">
             <form
               noValidate
               onSubmit={handleSubmit}
@@ -636,7 +637,7 @@ export function BookingEnquirySection({ prefill }: BookingEnquirySectionProps) {
                 </div>
               )}
             </form>
-          </div>
+          </Reveal>
         </div>
       </div>
     </section>

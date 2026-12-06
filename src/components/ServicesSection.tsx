@@ -1,6 +1,7 @@
 import { ArrowRight, MessageCircle } from 'lucide-react';
 import { SERVICES } from '../data/services';
 import { buildWhatsAppUrl } from '../data/siteConfig';
+import { Reveal } from './Reveal';
 
 interface ServicesSectionProps {
   onSelectService: (serviceLabel: string) => void;
@@ -13,7 +14,7 @@ export function ServicesSection({ onSelectService }: ServicesSectionProps) {
       className="border-t border-white/5 bg-[#080808] py-16 sm:py-20 lg:py-24"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
-        <div className="mb-10 flex flex-col justify-between gap-4 sm:mb-12 sm:flex-row sm:items-end">
+        <Reveal className="mb-10 flex flex-col justify-between gap-4 sm:mb-12 sm:flex-row sm:items-end">
           <div>
             <p className="mb-2 text-xs font-semibold tracking-[0.16em] text-[#F21D2D] uppercase">
               What We Offer
@@ -26,26 +27,26 @@ export function ServicesSection({ onSelectService }: ServicesSectionProps) {
             Tailored travel coordination from Chennai for business schedules, family tours, local
             sightseeing, and airport transfers.
           </p>
-        </div>
+        </Reveal>
 
         <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-6 xl:grid-cols-4">
-          {SERVICES.map((service) => {
+          {SERVICES.map((service, index) => {
             const whatsappServiceUrl = buildWhatsAppUrl(
               `Hello UST Travels, I would like to enquire about ${service.enquiryLabel}.`,
             );
 
             return (
-              <article
-                key={service.id}
-                className="group flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#171717] transition-colors duration-200 hover:border-white/25"
-              >
-                <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#202020]">
-                  <img
-                    src={service.image}
-                    alt={service.imageAlt}
-                    loading="lazy"
-                    className="h-full w-full object-cover"
-                  />
+              <Reveal key={service.id} delay={index * 70} className="flex">
+                <article
+                  className="group flex w-full flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#171717] transition-colors duration-200 hover:border-white/25"
+                >
+                  <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#202020]">
+                    <img
+                      src={service.image}
+                      alt={service.imageAlt}
+                      loading="lazy"
+                      className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+                    />
                   <div
                     aria-hidden="true"
                     className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#171717] via-transparent to-transparent"
@@ -83,7 +84,8 @@ export function ServicesSection({ onSelectService }: ServicesSectionProps) {
                     </a>
                   </div>
                 </div>
-              </article>
+                </article>
+              </Reveal>
             );
           })}
         </div>
