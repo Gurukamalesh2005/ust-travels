@@ -245,16 +245,16 @@ export function BookingEnquirySection({ prefill }: BookingEnquirySectionProps) {
   return (
     <section
       id="booking"
-      className="border-t border-white/5 bg-[#080808] py-20 sm:py-24"
+      className="border-t border-white/5 bg-[#080808] py-16 sm:py-20 lg:py-24"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
-        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-12">
           {/* Left Context Column */}
-          <div className="lg:col-span-5">
+          <div className="min-w-0 lg:col-span-5">
             <p className="mb-2 text-xs font-semibold tracking-[0.16em] text-[#F21D2D] uppercase">
               Trip Enquiry
             </p>
-            <h2 className="font-display text-3xl font-bold tracking-[-0.02em] text-white sm:text-4xl">
+            <h2 className="font-display text-[clamp(1.65rem,5.5vw,2.25rem)] font-bold tracking-[-0.02em] text-white sm:text-4xl">
               BOOKING ENQUIRY
             </h2>
             <p className="mt-4 text-sm leading-relaxed text-[#D4D4D4] sm:text-base">
@@ -263,7 +263,7 @@ export function BookingEnquirySection({ prefill }: BookingEnquirySectionProps) {
               {SITE_CONFIG.primaryPhoneDisplay}) for quick assistance.
             </p>
 
-            <div className="mt-8 rounded-2xl border border-white/10 bg-[#171717] p-6">
+            <div className="mt-6 rounded-2xl border border-white/10 bg-[#171717] p-5 sm:mt-8 sm:p-6">
               <h3 className="font-display text-lg font-semibold text-white">
                 Prefer Direct WhatsApp?
               </h3>
@@ -285,12 +285,12 @@ export function BookingEnquirySection({ prefill }: BookingEnquirySectionProps) {
           </div>
 
           {/* Right Form Column */}
-          <div className="lg:col-span-7">
+          <div className="min-w-0 lg:col-span-7">
             <form
               noValidate
               onSubmit={handleSubmit}
               aria-labelledby="booking-form-heading"
-              className="rounded-2xl border border-white/12 bg-[#171717] p-6 sm:p-8"
+              className="rounded-2xl border border-white/12 bg-[#171717] p-5 sm:p-8"
             >
               <h3 id="booking-form-heading" className="sr-only">
                 Booking Enquiry Form
@@ -314,9 +314,9 @@ export function BookingEnquirySection({ prefill }: BookingEnquirySectionProps) {
                 </div>
               )}
 
-              <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5">
                 {/* Full Name */}
-                <div className="flex flex-col gap-1.5">
+                <div className="flex min-w-0 flex-col gap-1.5">
                   <label htmlFor="enquiry-full-name" className="text-sm font-medium text-white">
                     Full Name <span className="text-[#F21D2D]" aria-hidden="true">*</span>
                   </label>
@@ -348,7 +348,7 @@ export function BookingEnquirySection({ prefill }: BookingEnquirySectionProps) {
                 </div>
 
                 {/* Phone Number */}
-                <div className="flex flex-col gap-1.5">
+                <div className="flex min-w-0 flex-col gap-1.5">
                   <label htmlFor="enquiry-phone" className="text-sm font-medium text-white">
                     Phone Number <span className="text-[#F21D2D]" aria-hidden="true">*</span>
                   </label>
@@ -379,7 +379,7 @@ export function BookingEnquirySection({ prefill }: BookingEnquirySectionProps) {
                 </div>
 
                 {/* Email Address */}
-                <div className="flex flex-col gap-1.5 sm:col-span-2">
+                <div className="flex min-w-0 flex-col gap-1.5 sm:col-span-2">
                   <label htmlFor="enquiry-email" className="text-sm font-medium text-white">
                     Email Address <span className="text-[#F21D2D]" aria-hidden="true">*</span>
                   </label>
@@ -417,7 +417,7 @@ export function BookingEnquirySection({ prefill }: BookingEnquirySectionProps) {
                 </div>
 
                 {/* Pick-up Location */}
-                <div className="flex flex-col gap-1.5">
+                <div className="flex min-w-0 flex-col gap-1.5">
                   <label htmlFor="enquiry-pickup" className="text-sm font-medium text-white">
                     Pick-up Location <span className="text-[#F21D2D]" aria-hidden="true">*</span>
                   </label>
@@ -449,7 +449,7 @@ export function BookingEnquirySection({ prefill }: BookingEnquirySectionProps) {
                 </div>
 
                 {/* Destination */}
-                <div className="flex flex-col gap-1.5">
+                <div className="flex min-w-0 flex-col gap-1.5">
                   <label htmlFor="enquiry-destination" className="text-sm font-medium text-white">
                     Destination <span className="text-[#F21D2D]" aria-hidden="true">*</span>
                   </label>
@@ -481,7 +481,7 @@ export function BookingEnquirySection({ prefill }: BookingEnquirySectionProps) {
                 </div>
 
                 {/* Travel Date */}
-                <div className="flex flex-col gap-1.5">
+                <div className="flex min-w-0 flex-col gap-1.5">
                   <label htmlFor="enquiry-date" className="text-sm font-medium text-white">
                     Travel Date <span className="text-[#F21D2D]" aria-hidden="true">*</span>
                   </label>
@@ -511,7 +511,7 @@ export function BookingEnquirySection({ prefill }: BookingEnquirySectionProps) {
                 </div>
 
                 {/* Number of Passengers */}
-                <div className="flex flex-col gap-1.5">
+                <div className="flex min-w-0 flex-col gap-1.5">
                   <label htmlFor="enquiry-passengers" className="text-sm font-medium text-white">
                     Number of Passengers{' '}
                     <span className="text-[#F21D2D]" aria-hidden="true">*</span>
@@ -545,7 +545,7 @@ export function BookingEnquirySection({ prefill }: BookingEnquirySectionProps) {
                 </div>
 
                 {/* Additional Requirements */}
-                <div className="flex flex-col gap-1.5 sm:col-span-2">
+                <div className="flex min-w-0 flex-col gap-1.5 sm:col-span-2">
                   <label htmlFor="enquiry-requirements" className="text-sm font-medium text-white">
                     Additional Requirements
                   </label>
@@ -577,7 +577,7 @@ export function BookingEnquirySection({ prefill }: BookingEnquirySectionProps) {
               <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center">
                 <button
                   type="submit"
-                  className="inline-flex min-h-[50px] shrink-0 whitespace-nowrap cursor-pointer items-center justify-center gap-2 rounded-full bg-[#F21D2D] px-8 py-3 text-sm font-semibold tracking-wide text-white transition-colors duration-200 hover:bg-[#d61625]"
+                  className="inline-flex min-h-[50px] w-full shrink-0 whitespace-nowrap cursor-pointer items-center justify-center gap-2 rounded-full bg-[#F21D2D] px-8 py-3 text-sm font-semibold tracking-wide text-white transition-colors duration-200 hover:bg-[#d61625] sm:w-auto"
                 >
                   <Send className="h-4 w-4 shrink-0" aria-hidden="true" />
                   <span>SEND ENQUIRY</span>

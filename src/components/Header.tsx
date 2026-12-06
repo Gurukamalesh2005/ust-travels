@@ -59,12 +59,12 @@ export function Header() {
           : 'bg-gradient-to-b from-[#080808]/85 via-[#080808]/45 to-transparent'
       }`}
     >
-      <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-10">
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:h-20 sm:px-6 lg:px-10">
         {/* Top-left header area intentionally kept empty — no logo or placeholder */}
-        <div className="hidden md:block md:w-36 lg:w-52 shrink-0" aria-hidden="true" />
+        <div className="hidden lg:block lg:w-44 xl:w-52 shrink-0" aria-hidden="true" />
 
-        {/* Centered Desktop Navigation */}
-        <nav aria-label="Primary" className="hidden md:flex items-center gap-7 lg:gap-9">
+        {/* Centered Desktop / Tablet Navigation */}
+        <nav aria-label="Primary" className="hidden md:flex items-center gap-5 lg:gap-9">
           {NAV_ITEMS.map((item) => {
             const isActive = activeId === item.id;
             return (
@@ -116,8 +116,8 @@ export function Header() {
           </a>
         </div>
 
-        {/* Mobile Right Controls */}
-        <div className="flex items-center gap-2.5 md:hidden">
+        {/* Mobile Right Controls (pushed right with ml-auto) */}
+        <div className="ml-auto flex items-center gap-2.5 md:hidden">
           <a
             href={DEFAULT_BOOK_NOW_WHATSAPP_URL}
             target="_blank"
@@ -147,7 +147,7 @@ export function Header() {
       {mobileOpen && (
         <div
           id="mobile-navigation"
-          className="border-t border-white/10 bg-[#080808]/98 backdrop-blur-md md:hidden"
+          className="max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-white/10 bg-[#080808]/98 backdrop-blur-md sm:max-h-[calc(100dvh-5rem)] md:hidden"
         >
           <nav aria-label="Mobile" className="mx-auto flex max-w-7xl flex-col px-4 py-5">
             {NAV_ITEMS.map((item) => {

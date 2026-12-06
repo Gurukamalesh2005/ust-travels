@@ -20,14 +20,6 @@ export function App() {
     }
   }, []);
 
-  const handleHeroEnquiry = useCallback(
-    (prefill: Omit<BookingPrefill, 'updatedAt'>) => {
-      setBookingPrefill({ ...prefill, updatedAt: Date.now() });
-      scrollToBooking();
-    },
-    [scrollToBooking],
-  );
-
   const handleSelectService = useCallback(
     (serviceLabel: string) => {
       setBookingPrefill({
@@ -64,22 +56,22 @@ export function App() {
 
       <main id="main-content" tabIndex={-1}>
         {/* 2. Hero Section */}
-        <HeroSection onHeroEnquiry={handleHeroEnquiry} />
+        <HeroSection />
 
-        {/* 3. About UST Travels */}
+        {/* 3. Booking Enquiry */}
+        <BookingEnquirySection prefill={bookingPrefill} />
+
+        {/* 4. About UST Travels */}
         <AboutSection />
 
-        {/* 4. Our Services */}
+        {/* 5. Our Services */}
         <ServicesSection onSelectService={handleSelectService} />
 
-        {/* 5. Interactive Destinations Map */}
+        {/* 6. Interactive Destinations Map */}
         <DestinationsMapSection onSelectDestination={handleSelectDestination} />
 
-        {/* 6. Why Choose UST Travels */}
+        {/* 7. Why Choose UST Travels */}
         <WhyChooseSection />
-
-        {/* 7. Booking Enquiry */}
-        <BookingEnquirySection prefill={bookingPrefill} />
 
         {/* 8. Contact */}
         <ContactSection />

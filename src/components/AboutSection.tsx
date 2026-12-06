@@ -5,16 +5,16 @@ export function AboutSection() {
   return (
     <section
       id="about"
-      className="border-t border-white/5 bg-[#080808] pt-8 pb-20 sm:pt-10 sm:pb-24"
+      className="border-t border-white/5 bg-[#080808] pt-12 pb-16 sm:pt-14 sm:pb-20 lg:pt-10 lg:pb-24"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
         {/* Top Row — Mirrors the reference section header peeking below the hero */}
-        <div className="flex flex-wrap items-center justify-between gap-4 pb-10 sm:pb-12">
+        <div className="flex flex-wrap items-center justify-between gap-4 pb-8 sm:pb-12">
           <div>
             <p className="mb-2 text-xs font-semibold tracking-[0.16em] text-[#F21D2D] uppercase">
               About UST Travels
             </p>
-            <h2 className="font-display text-3xl font-bold tracking-[-0.02em] text-white sm:text-4xl lg:text-[2.6rem]">
+            <h2 className="font-display text-[clamp(1.65rem,5.5vw,2.25rem)] font-bold tracking-[-0.02em] text-white sm:text-4xl lg:text-[2.6rem]">
               YOUR JOURNEY, OUR PRIORITY.
             </h2>
           </div>
@@ -65,7 +65,7 @@ export function AboutSection() {
               </div>
             </div>
 
-            <div className="mt-8 flex flex-wrap items-center gap-4">
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
               <a
                 href="#booking"
                 className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-[#F21D2D] px-6 py-3 text-sm font-semibold text-white transition-colors duration-200 hover:bg-[#d61625]"

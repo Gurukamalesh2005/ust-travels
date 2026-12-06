@@ -4,9 +4,9 @@ import { DEFAULT_BOOK_NOW_WHATSAPP_URL, SITE_CONFIG } from '../data/siteConfig';
 
 export function Footer() {
   return (
-    <footer className="border-t border-white/10 bg-[#080808] pt-16 pb-10">
+    <footer className="border-t border-white/10 bg-[#080808] pt-14 pb-8 sm:pt-16 sm:pb-10">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
-        <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-12">
+        <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 sm:gap-10 lg:grid-cols-12">
           {/* Brand Text Only — No Logo */}
           <div className="lg:col-span-4">
             <p className="font-display text-2xl font-bold tracking-tight text-white">
@@ -24,7 +24,7 @@ export function Footer() {
               href={DEFAULT_BOOK_NOW_WHATSAPP_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-6 inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[#F21D2D] px-5 py-2.5 text-sm font-semibold text-white transition-colors duration-200 hover:bg-[#d61625]"
+              className="mt-6 inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-[#F21D2D] px-5 py-2.5 text-sm font-semibold text-white transition-colors duration-200 hover:bg-[#d61625] sm:min-h-[44px] sm:w-auto"
             >
               <MessageCircle className="h-4 w-4" aria-hidden="true" />
               <span>Book Now on WhatsApp</span>

@@ -17,6 +17,11 @@
     background-color: #080808;
     color: #ffffff;
     scroll-behavior: auto;
+    overflow-x: clip;
+  }
+
+  body {
+    overflow-x: clip;
   }
 
   h1, h2, h3, .font-display {
@@ -29,11 +34,13 @@
     outline-offset: 2px;
   }
 
-  /* Ensure form inputs stay >= 16px on mobile to prevent iOS zoom */
+  /* Ensure form inputs stay >= 16px on mobile to prevent iOS zoom and never overflow narrow containers */
   input,
   select,
   textarea {
     font-size: max(1rem, 1em);
+    min-width: 0;
+    max-width: 100%;
   }
 }
 
@@ -107,11 +114,18 @@
   background-color: rgba(18, 18, 18, 0.92);
   border: 1px solid rgba(255, 255, 255, 0.14);
   color: #ffffff;
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 600;
-  padding: 4px 10px;
+  padding: 3px 8px;
   border-radius: 9999px;
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.55);
+}
+
+@media (min-width: 640px) {
+  .leaflet-tooltip.ust-map-label {
+    font-size: 12px;
+    padding: 4px 10px;
+  }
 }
 
 .leaflet-tooltip.ust-map-label::before {

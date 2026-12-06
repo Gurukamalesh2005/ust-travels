@@ -10,15 +10,15 @@ export function ServicesSection({ onSelectService }: ServicesSectionProps) {
   return (
     <section
       id="services"
-      className="border-t border-white/5 bg-[#080808] py-20 sm:py-24"
+      className="border-t border-white/5 bg-[#080808] py-16 sm:py-20 lg:py-24"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
-        <div className="mb-12 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+        <div className="mb-10 flex flex-col justify-between gap-4 sm:mb-12 sm:flex-row sm:items-end">
           <div>
             <p className="mb-2 text-xs font-semibold tracking-[0.16em] text-[#F21D2D] uppercase">
               What We Offer
             </p>
-            <h2 className="font-display text-3xl font-bold tracking-[-0.02em] text-white sm:text-4xl">
+            <h2 className="font-display text-[clamp(1.65rem,5.5vw,2.25rem)] font-bold tracking-[-0.02em] text-white sm:text-4xl">
               OUR SERVICES
             </h2>
           </div>
@@ -28,7 +28,7 @@ export function ServicesSection({ onSelectService }: ServicesSectionProps) {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-4">
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-6 xl:grid-cols-4">
           {SERVICES.map((service) => {
             const whatsappServiceUrl = buildWhatsAppUrl(
               `Hello UST Travels, I would like to enquire about ${service.enquiryLabel}.`,
@@ -52,7 +52,7 @@ export function ServicesSection({ onSelectService }: ServicesSectionProps) {
                   />
                 </div>
 
-                <div className="flex flex-1 flex-col justify-between p-6">
+                <div className="flex flex-1 flex-col justify-between p-5 sm:p-6">
                   <div>
                     <h3 className="font-display text-xl font-semibold text-white">
                       {service.title}

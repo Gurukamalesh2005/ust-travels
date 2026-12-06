@@ -110,16 +110,23 @@ export function DestinationsMapSection({
       markersRef.current.set(dest.id, marker);
     });
 
-    // Fit all 6 destinations comfortably with generous padding so labels never clip
+    // Fit all 6 destinations comfortably with responsive padding so labels never clip
     const bounds = L.latLngBounds(DESTINATIONS.map((d) => [d.lat, d.lng]));
+    const isNarrow = container.clientWidth < 640;
     map.fitBounds(bounds, {
-      paddingTopLeft: [70, 56],
-      paddingBottomRight: [64, 56],
+      paddingTopLeft: isNarrow ? [48, 36] : [70, 56],
+      paddingBottomRight: isNarrow ? [24, 36] : [64, 56],
     });
 
     mapInstanceRef.current = map;
 
+    const resizeObserver = new ResizeObserver(() => {
+      map.invalidateSize({ animate: false });
+    });
+    resizeObserver.observe(container);
+
     return () => {
+      resizeObserver.disconnect();
       map.remove();
       mapInstanceRef.current = null;
       markersRef.current.clear();
@@ -168,7 +175,7 @@ export function DestinationsMapSection({
   return (
     <section
       id="destinations"
-      className="border-t border-white/5 bg-[#080808] py-20 sm:py-24"
+      className="border-t border-white/5 bg-[#080808] py-16 sm:py-20 lg:py-24"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
         {/* Header */}
@@ -177,7 +184,7 @@ export function DestinationsMapSection({
             <p className="mb-2 text-xs font-semibold tracking-[0.16em] text-[#F21D2D] uppercase">
               South India Travel Map
             </p>
-            <h2 className="font-display text-3xl font-bold tracking-[-0.02em] text-white sm:text-4xl">
+            <h2 className="font-display text-[clamp(1.65rem,5.5vw,2.25rem)] font-bold tracking-[-0.02em] text-white sm:text-4xl">
               EXPLORE DESTINATIONS
             </h2>
           </div>
@@ -202,7 +209,7 @@ export function DestinationsMapSection({
                 role="tab"
                 aria-selected={isSelected}
                 onClick={() => handleSelectDestinationTab(dest)}
-                className={`inline-flex min-h-[42px] cursor-pointer items-center gap-2 rounded-full border px-4 py-2 text-sm font-medium transition-colors duration-200 ${
+                className={`inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-full border px-3.5 py-2 text-xs font-medium transition-colors duration-200 sm:px-4 sm:text-sm ${
                   isSelected
                     ? 'border-[#F21D2D] bg-[#F21D2D] text-white'
                     : 'border-white/12 bg-[#171717] text-[#D4D4D4] hover:border-white/30 hover:text-white'
@@ -222,7 +229,7 @@ export function DestinationsMapSection({
         <div className="relative isolate overflow-hidden rounded-2xl border border-white/12 bg-[#111111]">
           <div className="grid grid-cols-1 lg:grid-cols-12">
             {/* Map Canvas — Primary Visual Element */}
-            <div className="relative z-0 h-[380px] sm:h-[460px] lg:col-span-8 lg:h-[540px]">
+            <div className="relative z-0 h-[320px] sm:h-[420px] lg:col-span-8 lg:h-[540px]">
               <div
                 ref={mapContainerRef}
                 aria-label="Interactive dark map of South India showing Chennai, Mahabalipuram, Pondicherry, Bangalore, Ooty, and Kodaikanal"
@@ -239,7 +246,7 @@ export function DestinationsMapSection({
             {/* Destination Information Panel */}
             <aside
               aria-live="polite"
-              className="flex flex-col justify-between border-t border-white/10 bg-[#171717] p-6 sm:p-8 lg:col-span-4 lg:border-t-0 lg:border-l"
+              className="flex min-w-0 flex-col justify-between border-t border-white/10 bg-[#171717] p-5 sm:p-8 lg:col-span-4 lg:border-t-0 lg:border-l"
             >
               <div>
                 <div className="mb-4 flex items-center justify-between gap-2">
@@ -255,7 +262,7 @@ export function DestinationsMapSection({
                   </span>
                 </div>
 
-                <h3 className="font-display text-2xl font-bold text-white sm:text-3xl">
+                <h3 className="font-display text-[clamp(1.35rem,4.5vw,1.875rem)] font-bold text-white sm:text-3xl">
                   {selectedDestination.name}
                 </h3>
 
