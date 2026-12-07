@@ -1,8 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import L from 'leaflet';
-import { ArrowRight, Compass, MapPin, MessageCircle } from 'lucide-react';
+import { ArrowRight, Compass, MapPin } from 'lucide-react';
 import { DESTINATIONS, type DestinationPoint } from '../data/destinations';
-import { buildWhatsAppUrl } from '../data/siteConfig';
 import { Reveal } from './Reveal';
 
 interface DestinationsMapSectionProps {
@@ -169,10 +168,6 @@ export function DestinationsMapSection({
     }
   };
 
-  const whatsappDestUrl = buildWhatsAppUrl(
-    `Hello UST Travels, I would like to enquire about a journey to ${selectedDestination.name}.`,
-  );
-
   return (
     <section
       id="destinations"
@@ -288,16 +283,6 @@ export function DestinationsMapSection({
                   <span>Enquire for {selectedDestination.name}</span>
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </button>
-
-                <a
-                  href={whatsappDestUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full border border-white/15 bg-[#202020] px-5 py-3 text-sm font-medium text-white transition-colors duration-200 hover:border-white/30 hover:bg-[#282828]"
-                >
-                  <MessageCircle className="h-4 w-4 text-[#F21D2D]" aria-hidden="true" />
-                  <span>WhatsApp Enquiry</span>
-                </a>
               </div>
             </aside>
           </div>

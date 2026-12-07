@@ -16,7 +16,7 @@ export function App() {
   const scrollToBooking = useCallback(() => {
     const bookingEl = document.getElementById('booking');
     if (bookingEl) {
-      bookingEl.scrollIntoView({ behavior: 'auto', block: 'start' });
+      bookingEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
   }, []);
 
@@ -55,29 +55,29 @@ export function App() {
       <Header />
 
       <main id="main-content" tabIndex={-1}>
-        {/* 2. Hero Section */}
+        {/* 1. Home */}
         <HeroSection />
 
-        {/* 3. Booking Enquiry */}
-        <BookingEnquirySection prefill={bookingPrefill} />
-
-        {/* 4. About UST Travels */}
+        {/* 2. About Us */}
         <AboutSection />
 
-        {/* 5. Our Services */}
+        {/* 3. Our Services */}
         <ServicesSection onSelectService={handleSelectService} />
 
-        {/* 6. Interactive Destinations Map */}
+        {/* 4. Explore Destinations */}
         <DestinationsMapSection onSelectDestination={handleSelectDestination} />
 
-        {/* 7. Why Choose UST Travels */}
+        {/* 5. Why Choose UST? */}
         <WhyChooseSection />
 
-        {/* 8. Contact */}
+        {/* 6. Booking Enquiry */}
+        <BookingEnquirySection prefill={bookingPrefill} />
+
+        {/* 7. Contact Us */}
         <ContactSection />
       </main>
 
-      {/* 9. Footer */}
+      {/* 8. Footer */}
       <Footer />
     </div>
   );

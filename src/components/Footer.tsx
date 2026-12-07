@@ -1,6 +1,6 @@
-import { Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
+import { Mail, MapPin, Phone } from 'lucide-react';
 import { SERVICES } from '../data/services';
-import { DEFAULT_BOOK_NOW_WHATSAPP_URL, SITE_CONFIG } from '../data/siteConfig';
+import { SITE_CONFIG } from '../data/siteConfig';
 
 export function Footer() {
   return (
@@ -19,16 +19,6 @@ export function Footer() {
               Tours and travels service based in Chennai, Tamil Nadu, helping passengers plan
               comfortable city trips, corporate outings, group tours, and 24×7 airport transfers.
             </p>
-
-            <a
-              href={DEFAULT_BOOK_NOW_WHATSAPP_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-6 inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-[#F21D2D] px-5 py-2.5 text-sm font-semibold text-white transition-colors duration-200 hover:bg-[#d61625] sm:min-h-[44px] sm:w-auto"
-            >
-              <MessageCircle className="h-4 w-4" aria-hidden="true" />
-              <span>Book Now on WhatsApp</span>
-            </a>
           </div>
 
           {/* Quick Navigation */}

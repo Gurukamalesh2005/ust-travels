@@ -68,13 +68,6 @@ export function AboutSection() {
 
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
               <a
-                href="#booking"
-                className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-[#F21D2D] px-6 py-3 text-sm font-semibold text-white transition-colors duration-200 hover:bg-[#d61625]"
-              >
-                <span>Plan Your Journey</span>
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </a>
-              <a
                 href="#contact"
                 className="inline-flex min-h-[48px] items-center justify-center rounded-full border border-white/15 px-6 py-3 text-sm font-medium text-white transition-colors duration-200 hover:border-white/35 hover:bg-[#171717]"
               >

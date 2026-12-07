@@ -1,5 +1,4 @@
 import { useEffect, useRef } from 'react';
-import { ArrowRight } from 'lucide-react';
 import { SITE_CONFIG } from '../data/siteConfig';
 
 const LINE_1_CHARS = Array.from('UNLEASH YOUR');
@@ -146,16 +145,6 @@ export function HeroSection() {
           <p className="animate-hero-desc mt-3.5 max-w-md text-sm leading-relaxed text-[#E6E6E6] sm:mt-5 sm:text-base lg:max-w-lg lg:text-lg">
             {SITE_CONFIG.heroDescription}
           </p>
-
-          <div className="animate-hero-cta mt-5 sm:mt-7">
-            <a
-              href="#booking"
-              className="inline-flex min-h-[46px] items-center justify-center gap-2.5 rounded-full bg-[#F21D2D] px-6 py-2.5 text-sm font-semibold text-white shadow-[0_8px_28px_rgba(242,29,45,0.42)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#d61625] hover:shadow-[0_12px_32px_rgba(242,29,45,0.55)] sm:px-7 sm:py-3"
-            >
-              <span>Book Now</span>
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </a>
-          </div>
         </div>
       </div>
     </section>

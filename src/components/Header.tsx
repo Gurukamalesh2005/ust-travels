@@ -126,7 +126,9 @@ export function Header() {
             <Phone className="h-4 w-4" aria-hidden="true" />
           </a>
           <a
-            href="#booking"
+            href={DEFAULT_BOOK_NOW_WHATSAPP_URL}
+            target="_blank"
+            rel="noopener noreferrer"
             className="inline-flex min-h-[42px] shrink-0 whitespace-nowrap items-center justify-center rounded-full bg-[#F21D2D] px-5 py-2 text-sm font-semibold text-white shadow-[0_6px_20px_rgba(242,29,45,0.3)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#d61625] hover:shadow-[0_8px_24px_rgba(242,29,45,0.42)]"
           >
             Book Now
@@ -152,7 +154,9 @@ export function Header() {
             <Phone className="h-4 w-4" aria-hidden="true" />
           </a>
           <a
-            href="#booking"
+            href={DEFAULT_BOOK_NOW_WHATSAPP_URL}
+            target="_blank"
+            rel="noopener noreferrer"
             className="inline-flex min-h-[40px] shrink-0 items-center justify-center rounded-full bg-[#F21D2D] px-3.5 py-2 text-xs font-semibold whitespace-nowrap text-white shadow-[0_4px_14px_rgba(242,29,45,0.3)] transition-colors duration-200 hover:bg-[#d61625] sm:px-4"
           >
             Book Now

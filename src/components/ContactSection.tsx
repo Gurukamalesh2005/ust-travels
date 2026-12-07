@@ -64,10 +64,6 @@ export function ContactSection() {
     'Hello UST Travels, I would like to connect regarding a travel enquiry.',
     SITE_CONFIG.primaryWhatsAppNumber,
   );
-  const secondaryWaUrl = buildWhatsAppUrl(
-    'Hello UST Travels, I would like to connect regarding a travel enquiry.',
-    SITE_CONFIG.secondaryWhatsAppNumber,
-  );
 
   return (
     <section
@@ -174,7 +170,7 @@ export function ContactSection() {
               </div>
             </dl>
 
-            {/* WhatsApp Enquiry Buttons */}
+            {/* WhatsApp Enquiry Button */}
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <a
                 href={primaryWaUrl}
@@ -184,15 +180,6 @@ export function ContactSection() {
               >
                 <MessageCircle className="h-4 w-4" aria-hidden="true" />
                 <span>WhatsApp {SITE_CONFIG.primaryPhoneDisplay}</span>
-              </a>
-              <a
-                href={secondaryWaUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex min-h-[48px] flex-1 items-center justify-center gap-2 rounded-full border border-white/15 bg-[#202020] px-5 py-3 text-sm font-semibold text-white transition-colors duration-200 hover:border-white/30 hover:bg-[#282828]"
-              >
-                <MessageCircle className="h-4 w-4 text-[#F21D2D]" aria-hidden="true" />
-                <span>WhatsApp {SITE_CONFIG.secondaryPhoneDisplay}</span>
               </a>
             </div>
           </div>
