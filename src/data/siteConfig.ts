@@ -28,4 +28,6 @@ export function buildWhatsAppUrl(
 
 export const DIRECT_WHATSAPP_URL = `https://wa.me/${SITE_CONFIG.primaryWhatsAppNumber}`;
 
-export const DEFAULT_BOOK_NOW_WHATSAPP_URL = DIRECT_WHATSAPP_URL;
+export const DEFAULT_BOOK_NOW_WHATSAPP_URL = buildWhatsAppUrl(
+  'Hello UST Travels, I would like to enquire about booking a travel journey.',
+);
