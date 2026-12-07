@@ -53,15 +53,34 @@ export function Header() {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-[1100] transition-all duration-300 ${
+      className={`animate-hero-header fixed inset-x-0 top-0 z-[1100] transition-all duration-300 ${
         isScrolled
           ? 'border-b border-white/10 bg-[#080808]/92 shadow-[0_10px_30px_rgba(0,0,0,0.45)] backdrop-blur-md'
           : 'bg-gradient-to-b from-[#080808]/85 via-[#080808]/45 to-transparent'
       }`}
     >
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:h-20 sm:px-6 lg:px-10">
-        {/* Top-left header area intentionally kept empty — no logo or placeholder */}
-        <div className="hidden lg:block lg:w-44 xl:w-52 shrink-0" aria-hidden="true" />
+        {/* UST Travels logo & wordmark */}
+        <a
+          href="#home"
+          aria-label="UST Travels home"
+          className="inline-flex shrink-0 items-center gap-2.5 text-white transition-opacity duration-200 hover:opacity-90 lg:w-44 xl:w-52"
+        >
+          <svg
+            width="24"
+            height="14"
+            viewBox="0 0 24 14"
+            fill="none"
+            aria-hidden="true"
+            className="h-3.5 w-6 shrink-0"
+          >
+            <path d="M5.5 0H11.5L6.5 14H0.5L5.5 0Z" fill="#F21D2D" />
+            <path d="M14.5 0H20.5L15.5 14H9.5L14.5 0Z" fill="#F21D2D" />
+          </svg>
+          <span className="font-display text-xs font-bold tracking-[0.22em] text-white uppercase sm:text-sm">
+            {SITE_CONFIG.companyName}
+          </span>
+        </a>
 
         {/* Centered Desktop / Tablet Navigation */}
         <nav aria-label="Primary" className="hidden md:flex items-center gap-5 lg:gap-9">

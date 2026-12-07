@@ -35,11 +35,26 @@ export function WhyChooseSection() {
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
         <Reveal className="mb-10 max-w-2xl sm:mb-12">
-          <p className="mb-2 text-xs font-semibold tracking-[0.16em] text-[#F21D2D] uppercase">
-            Why UST Travels
-          </p>
-          <h2 className="font-display text-[clamp(1.65rem,5.5vw,2.25rem)] font-bold tracking-[-0.02em] text-white sm:text-4xl">
-            WHY CHOOSE UST TRAVELS
+          <div className="mb-2.5 inline-flex items-center gap-3">
+            <span aria-hidden="true" className="h-0.5 w-6 rounded-full bg-[#F21D2D]" />
+            <p className="text-xs font-semibold tracking-[0.16em] text-white/90 uppercase">
+              Why Choose UST?
+            </p>
+          </div>
+          <h2
+            aria-label="More Than a Journey."
+            className="font-display text-[clamp(1.75rem,6vw,2.45rem)] font-bold tracking-[-0.02em] text-white sm:text-4xl"
+          >
+            {(['More', 'Than', 'a', 'Journey.'] as const).map((word, idx) => (
+              <span key={word} aria-hidden="true" className="stagger-word-mask mr-[0.26em] last:mr-0">
+                <span
+                  style={{ transitionDelay: `${idx * 95}ms` }}
+                  className={`stagger-word ${word === 'Journey.' ? 'text-[#F21D2D]' : ''}`}
+                >
+                  {word}
+                </span>
+              </span>
+            ))}
           </h2>
           <p className="mt-3 text-sm leading-relaxed text-[#A5A5A5] sm:text-base">
             Focused on dependable coordination, passenger comfort, and responsive enquiry support
