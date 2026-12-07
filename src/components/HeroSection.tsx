@@ -58,7 +58,7 @@ export function HeroSection() {
         className="hero-dolly-car pointer-events-none absolute inset-0 h-full w-full overflow-hidden"
       >
         <img
-          src="/images/hero-2.0.jpeg"
+          src="/images/hero-3.0.jpeg"
           alt="UST Travels luxury silver Mercedes against a crimson skyline atmosphere"
           fetchPriority="high"
           decoding="sync"
